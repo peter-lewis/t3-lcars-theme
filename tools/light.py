@@ -86,6 +86,7 @@ def block(T=TOKENS):
 {L}{{--lc-s1:{s1.replace(',',' ')};--lc-s2:{s2.replace(',',' ')};--lc-s3:{s3.replace(',',' ')};}}
 {L} [data-slot="sidebar-wrapper"],{L} [data-thread-terminal-drawer]{{background-color:{bg} !important;}}
 {L} [data-thread-terminal-drawer] canvas{{mix-blend-mode:multiply;}}
+{L} [data-workspace-area="conversation"]::before,{L} [data-workspace-area="panel"]::before,{L} [data-thread-terminal-drawer]::before{{filter:brightness(.12);}}
 /* Header rail: background-coloured gaps between the segments */
 {L} [data-chat-header]{{border-image:linear-gradient(90deg,var(--lc-orange) 0 40%,{bg} 40% 40.6%,var(--lc-peach) 40.6% 60%,{bg} 60% 60.6%,var(--lc-lav) 60.6% 82%,{bg} 82% 82.6%,var(--lc-violet) 82.6% 100%) 1 !important;}}
 /* Panels: light grey instead of deep space */
