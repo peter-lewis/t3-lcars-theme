@@ -43,7 +43,7 @@ Uninstall the LCARS theme from https://github.com/peter-lewis/t3-lcars-theme: sw
 
 - **LCARS frame.** The sidebar ends in an LCARS elbow. Chats, replies, the composer, question cards and the thread details panel get LCARS panels, endcaps and segmented meters, set in the condensed Antonio typeface.
 - **Status cards.** A working thread's sidebar card shows moving bar meters and a blinking endcap. A waiting thread shows thin standby cells.
-- **Starfield.** Stars drift slowly behind the chat and jump to warp while the open thread is working.
+- **Starfield.** Stars drift slowly behind the chat and jump to warp while the open thread is working. At warp each star streams out from the vanishing point at its own speed, accelerating and stretching into a streak as it passes, like the view from the Enterprise. Engaging, the field rushes outward; dropping out, it falls back in.
 - **Alert states.** These fade in on their own and clear when the condition does. The most severe one wins.
 
   | Condition | Alert | Color |
@@ -200,6 +200,7 @@ Helper scripts in `tools/`:
 - `alerts.py <theme.json> [hail_icon yellow_icon red_icon]` regenerates the alert block at the end of the CSS, which is everything from `/* Ship alert states`. Passing other icon names lets you preview a look. For example, `python3 tools/alerts.py themes/lcars.json test-none message-circle-question-mark test-none` makes a question trigger yellow alert. Run it without icon names to restore the real triggers.
 - `light.py themes/lcars.json` regenerates the light palette (`variants.light`) and the light-mode block, which sits just before `/* Ship alert states`. Every light colour comes from the `TOKENS` dict at the top, so retune it there, then re-run the script.
 - `redalert.py themes/lcars.json themes/lcars-red-alert.json` rebuilds the red variant by color mapping. The red variant is dark only.
+- `warp.py [theme.json]` rebuilds the warp starfield, an animated SVG with one element per star, and writes it into the theme. Density, speed and streak length are constants at the top. Run `redalert.py` and `compact.py` afterwards.
 - `embed.py <theme.json> fonts/antonio.woff2` embeds the font.
 - `compact.py` rebuilds `themes/compact/` for T3 Code Stable 0.1.10. See [T3 Code Stable 0.1.10](#t3-code-stable-0110).
 
@@ -208,7 +209,7 @@ Helper scripts in `tools/`:
 Everything is CSS keyed to T3 Code's markup:
 
 - **Alerts** use `:root:has()` on the sidebar status icons. Input is `.lucide-message-circle-question-mark`, approval is `.lucide-shield-question-mark` and failed is `.lucide-circle-alert`.
-- **Warp** runs while `button[aria-label="Stop generation"]` exists.
+- **Warp** runs while `button[aria-label="Stop generation"]` exists. The streaks are one animated SVG set as a background image only during warp, so nothing animates at rest.
 - **Stars and glow** sit on `[data-slot="sidebar-wrapper"]`, with the chat's wrappers made transparent so the LCARS elbow is the true edge.
 - **Light mode** rules are scoped to `html:not(.dark)`, because T3 Code drops the `dark` class in light appearance. Star colors are the `--lc-s1`..`--lc-s3` variables, so light mode recolors the starfield without repeating it. Theme CSS is capped at 100,000 characters.
 - **Fades** use registered `@property` color variables, so palette changes transition smoothly.
