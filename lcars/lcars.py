@@ -27,6 +27,10 @@ ALERTS = {'hail': ':has([data-sidebar-row] .lucide-message-circle-question-mark)
           'red': ':has([data-sidebar-row] .lucide-circle-alert)'}
 ALWAYS, NEVER = ':is(*)', ':not(*)'
 LIGHT = 'html:not(.dark)'   # light-mode rules: T3 Code drops the dark class in light appearance
+# T3 Code colours body text by appearance (near-black unless html.dark), not from the palette. A forced mode
+# pairs one appearance with the other palette, so text that only inherits (approval cards from a child thread)
+# would vanish into the background. Take body text from the palette instead.
+BODY_INK = 'html:not(#lcars) body{color:var(--foreground);}'
 FONT_FACE = re.compile(r'@font-face\{font-family:"LCARS Antonio";[^}]*\}\n?')
 REDUCED = '@media (prefers-reduced-motion:reduce){'
 MARK = '\n/* /lcars settings */\n'
@@ -109,9 +113,11 @@ def build(theme, s):
     elif s['mode'] == 'dark' and not dark_only:
         css = css.replace(LIGHT, 'html.lcx')
         t['variants']['light'] = dict(t['colors'])
+        extra.append(BODY_INK)
     elif s['mode'] == 'light':   # the light rules always match, and dark appearance uses the light palette
         css = css.replace(LIGHT, 'html:not(.lcx)')
         t['colors'] = dict(t['variants']['light'])
+        extra.append(BODY_INK)
 
     if not s['font']:
         css = FONT_FACE.sub('', css)
