@@ -31,6 +31,12 @@ LIGHT = 'html:not(.dark)'   # light-mode rules: T3 Code drops the dark class in 
 # pairs one appearance with the other palette, so text that only inherits (approval cards from a child thread)
 # would vanish into the background. Take body text from the palette instead.
 BODY_INK = 'html:not(#lcars) body{color:var(--foreground);}'
+# Code blocks are highlighted with T3 Code's syntax theme for its own appearance, as inline colours, on a
+# transparent background over LCARS's code background. A forced mode puts light-theme ink on the dark background
+# or dark-theme ink on the light one. Inverting the glyphs and turning the hue back keeps each token's colour
+# family at the opposite lightness; only the text is drawn, so the background is untouched.
+FLIP = '{filter:invert(1) hue-rotate(180deg);}'
+CODE_INK = {'dark': 'html:not(.dark) .chat-markdown-shiki' + FLIP, 'light': 'html.dark .chat-markdown-shiki' + FLIP}
 FONT_FACE = re.compile(r'@font-face\{font-family:"LCARS Antonio";[^}]*\}\n?')
 REDUCED = '@media (prefers-reduced-motion:reduce){'
 MARK = '\n/* /lcars settings */\n'
@@ -113,11 +119,11 @@ def build(theme, s):
     elif s['mode'] == 'dark' and not dark_only:
         css = css.replace(LIGHT, 'html.lcx')
         t['variants']['light'] = dict(t['colors'])
-        extra.append(BODY_INK)
+        extra += [BODY_INK, CODE_INK['dark']]
     elif s['mode'] == 'light':   # the light rules always match, and dark appearance uses the light palette
         css = css.replace(LIGHT, 'html:not(.lcx)')
         t['colors'] = dict(t['variants']['light'])
-        extra.append(BODY_INK)
+        extra += [BODY_INK, CODE_INK['light']]
 
     if not s['font']:
         css = FONT_FACE.sub('', css)
