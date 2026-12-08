@@ -34,9 +34,12 @@ BODY_INK = 'html:not(#lcars) body{color:var(--foreground);}'
 # Code blocks are highlighted with T3 Code's syntax theme for its own appearance, as inline colours, on a
 # transparent background over LCARS's code background. A forced mode puts light-theme ink on the dark background
 # or dark-theme ink on the light one. Inverting the glyphs and turning the hue back keeps each token's colour
-# family at the opposite lightness; only the text is drawn, so the background is untouched.
-FLIP = '{filter:invert(1) hue-rotate(180deg);}'
-CODE_INK = {'dark': 'html:not(.dark) .chat-markdown-shiki' + FLIP, 'light': 'html.dark .chat-markdown-shiki' + FLIP}
+# family at the opposite lightness; only the text is drawn, so the background is untouched. Plain-text blocks
+# (text, txt, plain, plaintext) are not highlighted: T3 Code draws them in the body colour, which BODY_INK already
+# takes from the palette, so flipping them would turn readable text dark on dark (or light on light).
+FLIP = (' .chat-markdown-codeblock:not([data-language=text i],[data-language=txt i],[data-language=plain i],'
+        '[data-language=plaintext i]) .chat-markdown-shiki{filter:invert(1) hue-rotate(180deg);}')
+CODE_INK = {'dark': 'html:not(.dark)' + FLIP, 'light': 'html.dark' + FLIP}
 FONT_FACE = re.compile(r'@font-face\{font-family:"LCARS Antonio";[^}]*\}\n?')
 REDUCED = '@media (prefers-reduced-motion:reduce){'
 MARK = '\n/* /lcars settings */\n'
