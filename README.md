@@ -209,7 +209,7 @@ Helper scripts in `tools/`:
 Everything is CSS keyed to T3 Code's markup:
 
 - **Alerts** use `:root:has()` on the sidebar status icons. Input is `.lucide-message-circle-question-mark`, approval is `.lucide-shield-question-mark` and failed is `.lucide-circle-alert`.
-- **Warp** runs while `button[aria-label="Stop generation"]` exists. The streaks are one animated SVG set as a background image only during warp, so nothing animates at rest.
+- **Warp** follows each open chat's `button[aria-label="Stop generation"]`. Other right-panel surfaces and the main terminal follow the main chat. The warp streaks use one animated SVG as a background image.
 - **Stars and glow** sit on `[data-slot="sidebar-wrapper"]`, with the chat's wrappers made transparent so the LCARS elbow is the true edge.
 - **Light mode** rules are scoped to `html:not(.dark)`, because T3 Code drops the `dark` class in light appearance. Star colors are the `--lc-s1`..`--lc-s3` variables, so light mode recolors the starfield without repeating it. Theme CSS is capped at 100,000 characters.
 - **Fades** use registered `@property` color variables, so palette changes transition smoothly.

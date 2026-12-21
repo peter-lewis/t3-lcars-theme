@@ -20,8 +20,9 @@ FEATURES = {'starfield': 'drifting stars behind the chat', 'warp': 'warp streaks
             'alerts': 'hail, yellow and red alert colours', 'font': 'the LCARS font (off: the system condensed font)',
             'motion': 'animation: drift, warp, breathing alerts, blinking endcaps'}
 
-# The CSS hooks each setting rewrites. The ship states are :root:has(<trigger>) rules.
+# The CSS hooks each setting rewrites.
 WARP = ':has(button[aria-label="Stop generation"])'
+MAIN_WARP = ':has(button[aria-label="Stop generation"]:not([data-side-chat-pane] *))'
 ALERTS = {'hail': ':has([data-sidebar-row] .lucide-message-circle-question-mark)',
           'yellow': ':has([data-sidebar-row] .lucide-shield-question-mark)',
           'red': ':has([data-sidebar-row] .lucide-circle-alert)'}
@@ -110,7 +111,7 @@ def build(theme, s):
         return None if on else NEVER
 
     c = cond('warp', s['warp'])
-    if c: css = css.replace(WARP, c)
+    if c: css = css.replace(MAIN_WARP, c).replace(WARP, c)
     for kind, trigger in ALERTS.items():
         c = cond(kind, s['alerts'])
         if c: css = css.replace(trigger, c)
